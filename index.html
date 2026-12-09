@@ -9,6 +9,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 <link rel="stylesheet" href="variables.css">
+<style>
+.tv-excel{display:flex;justify-content:center;margin-top:1.4rem}
+.tv-excel .btn{display:inline-flex;align-items:center;gap:.55rem}
+.tv-excel .btn svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
 </head>
 <body>
 <div class="prog" id="prog"></div>
@@ -63,7 +68,6 @@
 
 <main>
 
-<!-- INICIO -->
 <section class="view" id="inicio">
   <header class="hero" id="hero">
     <div class="bg" id="bg"></div>
@@ -141,7 +145,6 @@
   </section>
 </section>
 
-<!-- INTRODUCCIÓN -->
 <section class="view intro" id="introduccion" hidden>
   <div class="orb o1"></div><div class="orb o2"></div>
   <div class="intro-in">
@@ -196,7 +199,6 @@
   </div>
 </section>
 
-<!-- ESTADÍSTICA DESCRIPTIVA -->
 <section class="view desc" id="descriptiva" hidden>
   <div class="desc-in">
     <header class="rv">
@@ -289,6 +291,12 @@
           </tbody>
         </table>
         <p class="tv-vacio" id="tv-vacio" hidden>Ninguna variable coincide con la búsqueda.</p>
+      </div>
+      <div class="tv-excel">
+        <a class="btn" href="https://docs.google.com/spreadsheets/d/1ZUHq1P4eau_mS5CX6ScuvOBhKumUSWM_/edit?usp=sharing" target="_blank" rel="noopener" aria-label="Abrir la tabla de variables en Excel (se abre en una pestaña nueva)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M9.5 12.5l5 5M14.5 12.5l-5 5"/></svg>
+          Abrir tabla en Excel
+        </a>
       </div>
     </section>
     <section class="vars-sec" id="analisis-variables">
