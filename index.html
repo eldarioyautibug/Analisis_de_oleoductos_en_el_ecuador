@@ -4,16 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Análisis estadístico del transporte de petróleo mediante oleoductos en Ecuador</title>
+<meta name="description" content="Proyecto académico FIGEMPA – UCE: análisis estadístico, mapa y Machine Learning aplicados al transporte de crudo por los oleoductos SOTE y OCP.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
-<link rel="stylesheet" href="variables.css">
-<style>
-.tv-excel{display:flex;justify-content:center;margin-top:1.4rem}
-.tv-excel .btn{display:inline-flex;align-items:center;gap:.55rem}
-.tv-excel .btn svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-</style>
 </head>
 <body>
 <div class="prog" id="prog"></div>
@@ -28,6 +23,7 @@
 
 <dialog id="fuentes">
   <h2>Fuentes de datos</h2>
+  <p style="margin-bottom:.9rem;color:var(--mut)">La base de trabajo es simulada. Estas fuentes son la referencia sobre el sector.</p>
   <ul>
     <li><a href="https://www.eppetroecuador.ec/wp-content/uploads/downloads/2026/01/INFORME-ESTADISTICO-MENSUAL-DICIEMBRE-2025-1.pdf" target="_blank" rel="noopener">EP Petroecuador: informe estadístico mensual, diciembre 2025</a></li>
     <li><a href="https://contenido.bce.fin.ec/documentos/Estadisticas/Hidrocarburos/ASP202504.pdf" target="_blank" rel="noopener">Banco Central del Ecuador: estadísticas de hidrocarburos</a></li>
@@ -70,16 +66,16 @@
 
 <section class="view" id="inicio">
   <header class="hero" id="hero">
-    <div class="bg" id="bg"></div>
+    <div class="bg" id="bg">
+      <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="Video/fondo.mp4.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="glow"></div>
     <div class="hero-in">
       <span class="badge"><i></i>Proyecto académico FIGEMPA – UCE</span>
       <h1 id="titulo">Análisis estadístico del transporte de petróleo mediante oleoductos en Ecuador</h1>
-      <p class="deck">Del Oriente al Pacífico: volumen, presión y eficiencia del crudo que cruza los Andes.</p>
-      <div class="ctas">
-        <button type="button" class="btn" data-go="ruta">Ver ruta del crudo</button>
-        <a class="btn ghost" href="#introduccion">Ir a la introducción</a>
-      </div>
+      <ul class="stats"><li><b>8</b>tramos</li><li><b>2015–2025</b>periodo</li><li><b>2</b>oleoductos</li></ul>
     </div>
     <span class="scroll" aria-hidden="true"></span>
   </header>
@@ -106,7 +102,6 @@
             <input type="range" id="rec" min="0" max="1000" value="0">
             <div class="lect"><output id="alt">≈ 300 m</output><span id="lugar">Lago Agrio</span></div>
             <svg id="perfil" viewBox="0 0 400 120" role="img" aria-label="Perfil de altitud esquemático del SOTE"></svg>
-            
             <button type="button" class="btn ghost" id="play">Reproducir recorrido</button>
           </div>
         </div>
@@ -137,8 +132,8 @@
       <div class="motiv-txt rv" style="--d:150ms">
         <p class="eyebrow">Universidad Central del Ecuador</p>
         <h3>¿Por qué este proyecto?</h3>
-        <p>Como estudiantes de la Universidad Central del Ecuador, desarrollamos este proyecto con el propósito de aplicar la <strong>estadística como herramienta fundamental</strong> en el análisis de datos del mundo real, en este caso el transporte de crudo por oleoductos en nuestro país.</p>
-        <p>Nuestro objetivo no es solo interpretar la información, sino también destacar la relevancia de la estadística en la <em>toma de decisiones informadas</em> dentro del ámbito profesional relacionado con nuestra carrera en geología, minas, petróleos y ambiental.</p>
+        <p>Como estudiantes de la Universidad Central del Ecuador, desarrollamos este proyecto con la finalidad de <strong>aplicar los conocimientos estadísticos al análisis de situaciones reales</strong>, centrándonos en el transporte de crudo por oleoductos en el Ecuador y transformando los datos en información significativa y útil.</p>  
+        <p>A través de este trabajo, buscamos fortalecer nuestra capacidad de análisis e interpretación, así como evidenciar la importancia de la estadística en la <em>toma de decisiones fundamentadas</em>, la resolución de problemas y el desarrollo profesional en las áreas de geología, minas, petróleos y ambiente.</p>
         <a class="btn" href="https://www.uce.edu.ec/" target="_blank" rel="noopener">Universidad Central del Ecuador</a>
       </div>
     </div>
@@ -150,27 +145,29 @@
   <div class="intro-in">
     <h2 class="titulo rv">Introducción</h2>
 
-    <article class="glass rv">
-      <h3>Planteamiento del problema</h3>
-      <p>El análisis estadístico del transporte de petróleo en Ecuador permite evaluar el volumen transportado, las condiciones de operación y la eficiencia de los oleoductos SOTE y OCP. Sin embargo, la información publicada por EP Petroecuador, el Banco Central del Ecuador y OCP Ecuador se encuentra dispersa, lo que dificulta su comparación. Por ello, se analizarán variables como caudal, presión, temperatura, distancia, consumo energético y pérdidas estimadas para comprender el comportamiento del transporte de crudo.</p>
-      <button type="button" class="btn" id="ver-fuentes">Ver fuentes de datos</button>
-    </article>
-
-    <div class="borde rv">
-      <article class="general">
-        <h3>Objetivo general</h3>
-        <p>Aplicar herramientas estadísticas y de Machine Learning para evaluar el transporte de petróleo mediante oleoductos en Ecuador, a partir de datos de volumen, operación y eficiencia, mediante herramientas computacionales.</p>
+    <div class="plan-grid">
+      <article class="glass plan rv">
+        <h3>Planteamiento del problema</h3>
+        <p>Las publicaciones sobre los oleoductos presentan sus indicadores por separado. Para practicar su comparación, este estudio utiliza una base simulada. Cada fila describe un día de operación en un tramo y reúne sus condiciones de presión, caudal, temperatura y volumen entregado.</p>
+        <button type="button" class="btn" id="ver-fuentes">Ver fuentes de datos</button>
       </article>
+
+      <div class="borde rv" style="--d:120ms">
+        <article class="general">
+          <h3>Objetivo general</h3>
+          <p>Aplicar herramientas estadísticas y de Machine Learning para evaluar el transporte de petróleo mediante oleoductos en Ecuador, a partir de datos de volumen, operación y eficiencia, mediante herramientas computacionales.</p>
+        </article>
+      </div>
     </div>
 
-    <article class="esp">
-      <h3 class="rv">Objetivos específicos</h3>
-      <ol>
+    <section class="esp">
+      <h3 class="esp-t rv">Objetivos específicos</h3>
+      <ol class="esp-grid">
         <li class="rv" style="--d:0ms">Conocer la situación actual del transporte de crudo por oleoductos en Ecuador, a través de sus características más importantes y medidas estadísticas.</li>
         <li class="rv" style="--d:120ms">Emplear un modelo de probabilidad para establecer conclusiones sobre el volumen transportado y las condiciones de operación a partir de los resultados de la muestra.</li>
         <li class="rv" style="--d:240ms">Deducir relaciones entre las variables del transporte por oleoducto, como caudal, presión, temperatura, consumo energético y pérdidas, con el fin de realizar estimaciones.</li>
       </ol>
-    </article>
+    </section>
 
     <section class="visor-sec" id="ubicacion">
       <div class="visor-txt rv">
@@ -222,8 +219,8 @@
         <h3>Muestra</h3>
         <p>Conjunto de registros utilizados para el análisis. Se extrae con muestreo aleatorio estratificado, con un estrato por tramo y afijación proporcional.</p>
         <div class="plato"><span class="et">Simbólico</span>
-          <p class="mat"><i>n</i><sub>0</sub> = <i>Z</i>² · <i>p</i> · <i>q</i> / <i>e</i>² = 384,2</p>
-          <p class="mat"><i>n</i> = <i>n</i><sub>0</sub> / (1 + (<i>n</i><sub>0</sub> − 1) / <i>N</i>) = 370</p>
+          <p class="mat"><i>n</i><sub>0</sub> = <i>Z</i>² · <i>p</i> · <i>q</i> / <i>e</i>² ≈ 384,16</p>
+          <p class="mat"><i>n</i> = <i>n</i><sub>0</sub> / (1 + (<i>n</i><sub>0</sub> − 1) / <i>N</i>) ≈ 370</p>
           <p class="o">o</p>
           <p class="mat"><i>M</i> = { <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>, …, <i>x</i><sub>370</sub> }</p>
           <p class="nota">con 95 % de confianza, 5 % de error y <i>p</i> = 0,5.</p></div>
@@ -232,7 +229,7 @@
       <article class="cc rv" style="--d:240ms">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span>
         <h3>Individuo</h3>
-        <p>Cada registro de la base: un día de operación de un tramo de oleoducto, descrito por 19 variables como caudal, presión, temperatura y pérdidas.</p>
+        <p>Cada registro de la base: un día de operación de un tramo de oleoducto, descrito por 21 variables como caudal, presión, temperatura y pérdidas.</p>
         <div class="plato"><span class="et">Simbólico</span>
           <p class="mat"><i>x</i><sub>i</sub></p>
           <p class="nota">donde <i>i</i> = 1, 2, 3, …, <i>N</i></p></div>
@@ -251,9 +248,27 @@
       </article>
     </div>
 
-          <section class="tv-wrap rv" id="tabla-variables">
-      <h3>Tabla de variables</h3>
-      <p class="tv-sub">Variables de la base de datos, con su tipo, dominio, rango, unidad y escala de medición.</p>
+    <section class="rt-wrap" id="registros">
+      <h3 class="sec-t rv">Registros de operación</h3>
+      <p class="sec-s rv">Primeras cinco filas de la hoja Datos_10000 · datos simulados</p>
+      <div class="rt-scroll" tabindex="0" role="region" aria-label="Tabla de registros de operación; se desplaza horizontalmente">
+        <table class="rt">
+          <thead><tr><th scope="col">Fecha</th><th scope="col">Oleoducto</th><th scope="col">Tramo</th><th scope="col" class="num">Caudal (bbl/día)</th><th scope="col" class="num">Presión (psi)</th></tr></thead>
+          <tbody>
+            <tr><td>2015-01-01</td><td><span class="tag ocp">OCP</span></td><td>Nueva Loja–Cayagomo</td><td class="num">179 400.12</td><td class="num">895.73</td></tr>
+            <tr><td>2015-01-02</td><td><span class="tag ocp">OCP</span></td><td>Sardinas–Chiquilpe</td><td class="num">183 414.04</td><td class="num">913.85</td></tr>
+            <tr><td>2015-01-02</td><td><span class="tag ocp">OCP</span></td><td>Chiquilpe–Esmeraldas</td><td class="num">195 445.08</td><td class="num">938.86</td></tr>
+            <tr><td>2015-01-02</td><td><span class="tag sote">SOTE</span></td><td>Lago Agrio–Baeza</td><td class="num">395 727.98</td><td class="num">767.49</td></tr>
+            <tr><td>2015-01-02</td><td><span class="tag sote">SOTE</span></td><td>Quito–Balao</td><td class="num">420 919.41</td><td class="num">770.16</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <a class="rt-link" href="https://docs.google.com/spreadsheets/d/1ZUHq1P4eau_mS5CX6ScuvOBhKumUSWM_/edit?usp=sharing" target="_blank" rel="noopener">Abrir los 10 000 registros en Excel ↗</a>
+    </section>
+
+    <section class="tv-wrap" id="tabla-variables">
+      <h3 class="sec-t rv">Tabla de variables</h3>
+      <p class="sec-s rv">Haz clic en una variable para ver su ficha: tipo, dominio, rango, unidad y escala de medición.</p>
       <div class="tv-tools">
         <input type="search" id="tv-q" placeholder="Buscar en la tabla…" aria-label="Buscar en la tabla de variables">
         <div class="seg" role="group" aria-label="Filtrar por tipo de variable">
@@ -261,35 +276,12 @@
           <button type="button" data-tv="cual" aria-pressed="false">Cualitativas</button>
           <button type="button" data-tv="cuan" aria-pressed="false">Cuantitativas</button>
         </div>
+        <button type="button" class="btn ghost mini" id="tv-toggle">Abrir todas</button>
         <output id="tv-n" aria-live="polite">21 variables</output>
       </div>
-      <div class="tv-scroll" tabindex="0" role="region" aria-label="Tabla de variables; se desplaza horizontalmente">
-        <table class="tv">
-          <thead><tr><th scope="col" style="min-width:160px">NOMBRE ORIGINAL</th><th scope="col" style="min-width:170px">NOMBRE CORTO</th><th scope="col" style="min-width:160px">NOMBRE EN R</th><th scope="col" style="min-width:330px">DESCRIPCIÓN</th><th scope="col" style="min-width:120px">TIPO DE VARIABLE</th><th scope="col" style="min-width:100px">SUBTIPO</th><th scope="col" style="min-width:270px">DOMINIO</th><th scope="col" style="min-width:270px">RANGO</th><th scope="col" style="min-width:230px">INSTRUMENTO DE MEDIDA</th><th scope="col" style="min-width:190px">UNIDAD DE MEDIDA</th><th scope="col" style="min-width:120px">ESCALA DE MEDICIÓN</th><th scope="col" style="min-width:120px">VARIABLE ESTADISTICA</th><th scope="col" style="min-width:340px">JUSTIFICACIÓN</th></tr></thead>
-          <tbody>
-<tr data-t="cual"><th scope="row" class="c0">ID_registro</th><td class="ctr">ID_Registro</td><td class="ctr">id_registro</td><td>Código identificador único asignado a cada registro diario de operación de un tramo de oleoducto.</td><td class="ctr"><span class="chip cual">Cualitativa</span></td><td class="ctr">Nominal</td><td class="mat">D={x/x es un código alfanumérico único ˆ x ϵ EC-PIPE-#####}</td><td class="mat">R={x/x ϵ Hoja de datos[ID_registro]} (10 000 registros)</td><td class="ctr">Registro administrativo de la base</td><td class="ctr">_</td><td class="ctr">Nominal</td><td class="ctr"><span class="chip no">False</span></td><td>Únicamente permite identificar cada registro de forma individual, no aporta información estadística por sí sola.</td></tr>
-<tr data-t="cuan"><th scope="row" class="c0">Fecha</th><td class="ctr">Fecha</td><td class="ctr">fecha</td><td>Día calendario al que corresponde el registro de operación.</td><td class="ctr"><span class="chip cuan">Cuantitativa</span></td><td class="ctr">Discreta</td><td class="mat">D={x/x ϵ Fechas ˆ 2015-01-01 ≤ x ≤ 2025-12-31}</td><td class="mat">R={x/x ϵ D ˆ 2015-01-01 ≤ x ≤ 2025-12-28}</td><td class="ctr">Registro cronológico de la base</td><td class="ctr">Día (AAAA-MM-DD)</td><td class="ctr">Intervalo</td><td class="ctr"><span class="chip si">True</span></td><td>Permite analizar la evolución temporal del transporte de crudo entre 2015 y 2025.</td></tr>
-<tr data-t="cual"><th scope="row" class="c0">Oleoducto</th><td class="ctr">Oleoducto</td><td class="ctr">oleoducto</td><td>Sistema de oleoducto al que pertenece el registro: SOTE (Sistema de Oleoducto Transecuatoriano) u OCP (Oleoducto de Crudos Pesados).</td><td class="ctr"><span class="chip cual">Cualitativa</span></td><td class="ctr">Nominal</td><td class="mat">D={SOTE, OCP}</td><td class="mat">R=D</td><td class="ctr">Registro administrativo de la base</td><td class="ctr">_</td><td class="ctr">Nominal</td><td class="ctr"><span class="chip si">True</span></td><td>Permite comparar el comportamiento de los dos sistemas de transporte, eje central del estudio.</td></tr>
-<tr data-t="cual"><th scope="row" class="c0">Tramo</th><td class="ctr">Tramo</td><td class="ctr">tramo</td><td>Segmento del oleoducto, delimitado por dos estaciones, en el que se registra la operación.</td><td class="ctr"><span class="chip cual">Cualitativa</span></td><td class="ctr">Nominal</td><td class="mat">D={x/x ϵ Tramos de los oleoductos SOTE y OCP}</td><td class="mat">R={x/x ϵ Hoja de datos[Tramo]} (8 tramos)</td><td class="ctr">Registro administrativo de la base</td><td class="ctr">_</td><td class="ctr">Nominal</td><td class="ctr"><span class="chip si">True</span></td><td>Permite analizar la operación por segmento y definir los estratos del muestreo.</td></tr>
-<tr data-t="cuan"><th scope="row" class="c0">Distancia_tramo_km</th><td class="ctr">Distancia_Tramo</td><td class="ctr">distancia_tramo</td><td>Longitud del tramo de oleoducto en el que se registra la operación.</td><td class="ctr"><span class="chip cuan">Cuantitativa</span></td><td class="ctr">Continua</td><td class="mat">D={x/x ϵ ℝ ˆ x &gt; 0}</td><td class="mat">R={x/x ϵ D ˆ 55 ≤ x ≤ 220}</td><td class="ctr">Catálogo de tramos (dato simulado)</td><td class="ctr">Kilómetros (km)</td><td class="ctr">Razón</td><td class="ctr"><span class="chip si">True</span></td><td>Permite relacionar la longitud del tramo con el consumo energético, las pérdidas y las condiciones de operación. Toma solo 8 valores, uno por tramo.</td></tr>
-<tr data-t="cuan"><th scope="row" class="c0">Caudal_barriles_dia</th><td class="ctr">Caudal_Diario</td><td class="ctr">caudal_diario</td><td>Volumen de crudo que circula por el tramo en un día de operación continua (24 h).</td><td class="ctr"><span class="chip cuan">Cuantitativa</span></td><td class="ctr">Continua</td><td class="mat">D={x/x ϵ ℝ ˆ x ≥ 0}</td><td class="mat">R={x/x ϵ D ˆ 88 713.69 ≤ x ≤ 492 006.12}</td><td class="ctr">Medidor de flujo (dato simulado)</td><td class="ctr">Barriles por día (bbl/día)</td><td class="ctr">Razón</td><td class="ctr"><span class="chip si">True</span></td><td>Variable central del estudio: permite estimar el volumen transportado y comparar la capacidad de cada tramo.</td></tr>
-<tr data-t="cuan"><th scope="row" class="c0">Presion_operacion_psi</th><td class="ctr">Presión_Operación</td><td class="ctr">presion_operacion</td><td>Presión a la que opera el tramo durante el día.</td><td class="ctr"><span class="chip cuan">Cuantitativa</span></td><td class="ctr">Continua</td><td class="mat">D={x/x ϵ ℝ ˆ x ≥ 0}</td><td class="mat">R={x/x ϵ D ˆ 472.72 ≤ x ≤ 1 436.09}</td><td class="ctr">Transmisor de presión (dato simulado)</td><td class="ctr">Libras por pulgada cuadrada (psi)</td><td class="ctr">Razón</td><td class="ctr"><span class="chip si">True</span></td><td>Condición de operación clave para evaluar el esfuerzo del sistema y su relación con las pérdidas y el consumo energético.</td></tr>
-<tr data-t="cuan"><th scope="row" class="c0">Temperatura_C</th><td class="ctr">Temperatura</td><td class="ctr">temperatura</td><td>Temperatura del crudo durante el transporte en el tramo.</td><td class="ctr"><span class="chip cuan">Cuantitativa</span></td><td class="ctr">Continua</td><td class="mat">D={x/x ϵ ℝ ˆ x &gt; -273.15}</td><td class="mat">R={x/x ϵ D ˆ 17.98 ≤ x ≤ 54.91}</td><td class="ctr">Sensor de temperatura (dato simulado)</td><td class="ctr">Grados Celsius (°C)</td><td class="ctr">Intervalo</td><td class="ctr"><span class="chip si">True</span></td><td>Afecta la viscosidad del crudo y, con ello, la presión y la energía requeridas para bombearlo.</td></tr>
-<tr data-t="cuan"><th scope="row" class="c0">Volumen_transportado_barriles</th><td class="ctr">Volumen_Transportado</td><td class="ctr">volumen_transportado</td><td>Volumen de crudo transportado en el día, calculado como caudal × horas de operación / 24.</td><td class="ctr"><span class="chip cuan">Cuantitativa</span></td><td class="ctr">Continua</td><td class="mat">D={x/x ϵ ℝ ˆ x ≥ 0}</td><td class="mat">R={x/x ϵ D ˆ 87 999.44 ≤ x ≤ 481 882.17}</td><td class="ctr">Cálculo a partir de caudal y horas de operación (dato simulado)</td><td class="ctr">Barriles (bbl)</td><td class="ctr">Razón</td><td class="ctr"><span class="chip si">True</span></td><td>Mide la cantidad de crudo movida por cada tramo; al derivarse del caudal, se espera una fuerte relación entre ambos.</td></tr>
-<tr data-t="cuan"><th scope="row" class="c0">Horas_operacion_dia</th><td class="ctr">Horas_Operación</td><td class="ctr">horas_operacion</td><td>Horas del día en las que el tramo estuvo operando.</td><td class="ctr"><span class="chip cuan">Cuantitativa</span></td><td class="ctr">Continua</td><td class="mat">D={x/x ϵ ℝ ˆ 0 ≤ x ≤ 24}</td><td class="mat">R={x/x ϵ D ˆ 16.61 ≤ x ≤ 24.00}</td><td class="ctr">Registro de operación (dato simulado)</td><td class="ctr">Horas (h)</td><td class="ctr">Razón</td><td class="ctr"><span class="chip si">True</span></td><td>Permite medir la disponibilidad del tramo y su efecto sobre el volumen transportado.</td></tr>
-<tr data-t="cuan"><th scope="row" class="c0">Horas_interrupcion_dia</th><td class="ctr">Horas_Interrupción</td><td class="ctr">horas_interrupcion</td><td>Horas del día en las que el tramo estuvo detenido o interrumpido.</td><td class="ctr"><span class="chip cuan">Cuantitativa</span></td><td class="ctr">Continua</td><td class="mat">D={x/x ϵ ℝ ˆ 0 ≤ x ≤ 24}</td><td class="mat">R={x/x ϵ D ˆ 0.00 ≤ x ≤ 7.39}</td><td class="ctr">Registro de operación (dato simulado)</td><td class="ctr">Horas (h)</td><td class="ctr">Razón</td><td class="ctr"><span class="chip si">True</span></td><td>Permite identificar interrupciones y analizar su relación con el mantenimiento y la eficiencia.</td></tr>
-<tr data-t="cuan"><th scope="row" class="c0">Consumo_energetico_estimado_kWh</th><td class="ctr">Consumo_Energético</td><td class="ctr">consumo_energetico</td><td>Energía eléctrica estimada que consume el tramo en el día para bombear el crudo.</td><td class="ctr"><span class="chip cuan">Cuantitativa</span></td><td class="ctr">Continua</td><td class="mat">D={x/x ϵ ℝ ˆ x ≥ 0}</td><td class="mat">R={x/x ϵ D ˆ 49.19 ≤ x ≤ 1 179.47}</td><td class="ctr">Medidor de energía (dato simulado)</td><td class="ctr">Kilovatios hora (kWh)</td><td class="ctr">Razón</td><td class="ctr"><span class="chip si">True</span></td><td>Permite evaluar la eficiencia energética del transporte y compararla entre tramos y oleoductos.</td></tr>
-<tr data-t="cuan"><th scope="row" class="c0">Perdida_estimada_pct</th><td class="ctr">Pérdida_Porcentaje</td><td class="ctr">perdida_porcentaje</td><td>Porcentaje estimado del volumen transportado que se pierde en el tramo.</td><td class="ctr"><span class="chip cuan">Cuantitativa</span></td><td class="ctr">Continua</td><td class="mat">D={x/x ϵ ℝ ˆ 0 ≤ x ≤ 100}</td><td class="mat">R={x/x ϵ D ˆ 0.005 ≤ x ≤ 0.2095}</td><td class="ctr">Balance de volúmenes (dato simulado)</td><td class="ctr">Porcentaje (%)</td><td class="ctr">Razón</td><td class="ctr"><span class="chip si">True</span></td><td>Permite comparar el nivel de pérdidas entre tramos independientemente del volumen movido.</td></tr>
-<tr data-t="cuan"><th scope="row" class="c0">Perdida_estimada_barriles</th><td class="ctr">Pérdida_Barriles</td><td class="ctr">perdida_barriles</td><td>Volumen estimado de crudo perdido en el día, calculado como volumen transportado × porcentaje de pérdida / 100.</td><td class="ctr"><span class="chip cuan">Cuantitativa</span></td><td class="ctr">Continua</td><td class="mat">D={x/x ϵ ℝ ˆ x ≥ 0}</td><td class="mat">R={x/x ϵ D ˆ 5.55 ≤ x ≤ 754.08}</td><td class="ctr">Cálculo a partir del volumen y el porcentaje de pérdida (dato simulado)</td><td class="ctr">Barriles (bbl)</td><td class="ctr">Razón</td><td class="ctr"><span class="chip si">True</span></td><td>Cuantifica el impacto de las pérdidas en barriles; al ser derivada, depende del volumen y del porcentaje de pérdida.</td></tr>
-<tr data-t="cuan"><th scope="row" class="c0">Volumen_entregado_estimado_barriles</th><td class="ctr">Volumen_Entregado</td><td class="ctr">volumen_entregado</td><td>Volumen estimado de crudo que llega al destino, calculado como volumen transportado − pérdida estimada.</td><td class="ctr"><span class="chip cuan">Cuantitativa</span></td><td class="ctr">Continua</td><td class="mat">D={x/x ϵ ℝ ˆ x ≥ 0}</td><td class="mat">R={x/x ϵ D ˆ 87 926.92 ≤ x ≤ 481 511.29}</td><td class="ctr">Cálculo a partir del volumen y las pérdidas (dato simulado)</td><td class="ctr">Barriles (bbl)</td><td class="ctr">Razón</td><td class="ctr"><span class="chip si">True</span></td><td>Representa el resultado útil del transporte y permite estimar la eficiencia de entrega.</td></tr>
-<tr data-t="cuan"><th scope="row" class="c0">Gravedad_API_crudo</th><td class="ctr">Gravedad_API</td><td class="ctr">gravedad_api</td><td>Medida de la densidad del crudo transportado respecto del agua; a menor valor, más pesado es el crudo.</td><td class="ctr"><span class="chip cuan">Cuantitativa</span></td><td class="ctr">Continua</td><td class="mat">D={x/x ϵ ℝ ˆ x &gt; 0}</td><td class="mat">R={x/x ϵ D ˆ 11.22 ≤ x ≤ 33.54}</td><td class="ctr">Densímetro (dato simulado)</td><td class="ctr">Grados API (°API)</td><td class="ctr">Intervalo</td><td class="ctr"><span class="chip si">True</span></td><td>Permite diferenciar crudos livianos y pesados y analizar su efecto en la presión y el consumo energético.</td></tr>
-<tr data-t="cual"><th scope="row" class="c0">Mantenimiento</th><td class="ctr">Tipo_Mantenimiento</td><td class="ctr">tipo_mantenimiento</td><td>Tipo de mantenimiento realizado en el tramo durante el día, ordenado según el grado de intervención: sin mantenimiento, preventivo (planificado) y correctivo (por falla).</td><td class="ctr"><span class="chip cual">Cualitativa</span></td><td class="ctr">Ordinal</td><td class="mat">D={No &lt; Preventivo &lt; Correctivo}</td><td class="mat">R=D</td><td class="ctr">Registro de mantenimiento (dato simulado)</td><td class="ctr">_</td><td class="ctr">Ordinal</td><td class="ctr"><span class="chip si">True</span></td><td>Permite relacionar las intervenciones de mantenimiento con las interrupciones y la eficiencia. Se ordena de menor a mayor intervención (No &lt; Preventivo &lt; Correctivo).</td></tr>
-<tr data-t="cuan"><th scope="row" class="c0">Incidentes_reportados_simulados</th><td class="ctr">Incidentes</td><td class="ctr">incidentes</td><td>Número de incidentes reportados en el tramo durante el día.</td><td class="ctr"><span class="chip cuan">Cuantitativa</span></td><td class="ctr">Discreta</td><td class="mat">D={x/x ϵ N ˆ x ≥ 0}</td><td class="mat">R={x/x ϵ D ˆ 0 ≤ x ≤ 2}</td><td class="ctr">Registro de incidentes (dato simulado)</td><td class="ctr">Incidentes por registro</td><td class="ctr">Razón</td><td class="ctr"><span class="chip si">True</span></td><td>Permite analizar la frecuencia de incidentes y su relación con la presión, la temperatura y el mantenimiento.</td></tr>
-<tr data-t="cuan"><th scope="row" class="c0">Eficiencia_operativa_estimada_pct</th><td class="ctr">Eficiencia_Operativa</td><td class="ctr">eficiencia_operativa</td><td>Indicador no oficial de eficiencia que considera las horas de operación y las pérdidas.</td><td class="ctr"><span class="chip cuan">Cuantitativa</span></td><td class="ctr">Continua</td><td class="mat">D={x/x ϵ ℝ ˆ 0 ≤ x ≤ 100}</td><td class="mat">R={x/x ϵ D ˆ 69.09 ≤ x ≤ 100.00}</td><td class="ctr">Cálculo a partir de horas de operación y pérdidas (dato simulado)</td><td class="ctr">Porcentaje (%)</td><td class="ctr">Razón</td><td class="ctr"><span class="chip si">True</span></td><td>Resume el desempeño de cada tramo en una sola medida y sirve como variable respuesta en modelos de regresión.</td></tr>
-<tr data-t="cual"><th scope="row" class="c0">Estado_operacion</th><td class="ctr">Estado_Operación</td><td class="ctr">estado_operacion</td><td>Condición general de funcionamiento del tramo en el día.</td><td class="ctr"><span class="chip cual">Cualitativa</span></td><td class="ctr">Nominal</td><td class="mat">D={Operativo, Intermitente}</td><td class="mat">R=D</td><td class="ctr">Registro de operación (dato simulado)</td><td class="ctr">_</td><td class="ctr">Nominal</td><td class="ctr"><span class="chip si">True</span></td><td>Permite comparar la proporción de días con operación normal frente a intermitente.</td></tr>
-          <tr data-t="cual"><th scope="row" class="c0">Clase_Gravedad_API</th><td class="ctr">Clase_API</td><td class="ctr">clase_api</td><td>Clase del crudo según su gravedad API: Pesado (menos de 22,3 °API), Mediano (de 22,3 a menos de 31,1 °API) y Liviano (31,1 °API o más). Variable derivada de Gravedad_API_crudo.</td><td class="ctr"><span class="chip cual">Cualitativa</span></td><td class="ctr">Ordinal</td><td class="mat">D={Pesado &lt; Mediano &lt; Liviano}</td><td class="mat">R=D</td><td class="ctr">Cálculo a partir de Gravedad_API_crudo (dato simulado)</td><td class="ctr">_</td><td class="ctr">Ordinal</td><td class="ctr"><span class="chip si">True</span></td><td>Agrupa la gravedad API en clases de uso común en la industria, lo que permite comparar crudos pesados, medianos y livianos y su efecto en la presión y el consumo energético.</td></tr>
-          </tbody>
-        </table>
+      <div class="acc">
+        <div class="acc-head" aria-hidden="true"><span>Variable</span><span>Tipo</span><span>Unidad de medida</span></div>
+        <div id="tv-list"></div>
         <p class="tv-vacio" id="tv-vacio" hidden>Ninguna variable coincide con la búsqueda.</p>
       </div>
       <div class="tv-excel">
@@ -299,53 +291,17 @@
         </a>
       </div>
     </section>
-    <section class="vars-sec" id="analisis-variables">
-      <h3 class="vtitulo rv">Variable cualitativa</h3>
-      <h4 class="vsub rv">Nominal<small>3</small></h4>
-      <div class="vgrid">
-        <a class="vcard rv" style="--d:0ms" href="https://rpubs.com/anonimo/1481664" target="_blank" rel="noopener" aria-label="Oleoducto: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18M3 15h18M7 6v12M17 6v12"/></svg></span><span class="vname">Oleoducto</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="vcard rv" style="--d:70ms" href="https://rpubs.com/anonimo/1481668" target="_blank" rel="noopener" aria-label="Estado de operación: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.3 6.3a8 8 0 1011.4 0"/></svg></span><span class="vname">Estado de operación</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="vcard rv" style="--d:140ms" href="https://rpubs.com/anonimo/1481666" target="_blank" rel="noopener" aria-label="Tramo: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M7.5 16.5l9-9"/></svg></span><span class="vname">Tramo</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-      </div>
-      <h4 class="vsub rv">Ordinal<small>2</small></h4>
-      <div class="vgrid">
-        <a class="vcard rv" style="--d:0ms" href="https://rpubs.com/anonimo/1481689" target="_blank" rel="noopener" aria-label="Mantenimiento: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span class="vname">Mantenimiento</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="vcard rv" style="--d:70ms" href="https://rpubs.com/anonimo/1481690" target="_blank" rel="noopener" aria-label="Gravedad API: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg></span><span class="vname">Gravedad API</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-      </div>
-      <h3 class="vtitulo rv">Variable cuantitativa</h3>
-      <h4 class="vsub rv">Discreta<small>2</small></h4>
-      <div class="vgrid">
-        <a class="vcard rv" style="--d:0ms" href="https://rpubs.com/anonimo/1481683" target="_blank" rel="noopener" aria-label="Año de registro: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4"/></svg></span><span class="vname">Año de registro</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="vcard rv" style="--d:70ms" href="https://rpubs.com/anonimo/1481684" target="_blank" rel="noopener" aria-label="Incidentes: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></svg></span><span class="vname">Incidentes</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-      </div>
-      <h4 class="vsub rv">Continua<small>12</small></h4>
-      <div class="vgrid">
-        <a class="vcard rv" style="--d:0ms" href="https://rpubs.com/anonimo/1481669" target="_blank" rel="noopener" aria-label="Distancia del tramo: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></span><span class="vname">Distancia del tramo</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="vcard rv" style="--d:70ms" href="https://rpubs.com/anonimo/1481670" target="_blank" rel="noopener" aria-label="Caudal: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg></span><span class="vname">Caudal</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="vcard rv" style="--d:140ms" href="https://rpubs.com/anonimo/1481671" target="_blank" rel="noopener" aria-label="Presión: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1116 0M12 17l4-5"/></svg></span><span class="vname">Presión</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="vcard rv" style="--d:210ms" href="https://rpubs.com/anonimo/1481672" target="_blank" rel="noopener" aria-label="Temperatura: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14V5a2 2 0 114 0v9a4 4 0 11-4 0z"/></svg></span><span class="vname">Temperatura</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="vcard rv" style="--d:280ms" href="https://rpubs.com/anonimo/1481673" target="_blank" rel="noopener" aria-label="Volumen transportado: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/></svg></span><span class="vname">Volumen transportado</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="vcard rv" style="--d:350ms" href="https://rpubs.com/anonimo/1481674" target="_blank" rel="noopener" aria-label="Horas de operación: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="vname">Horas de operación</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="vcard rv" style="--d:350ms" href="https://rpubs.com/anonimo/1481675" target="_blank" rel="noopener" aria-label="Horas de interrupción: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></span><span class="vname">Horas de interrupción</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="vcard rv" style="--d:350ms" href="https://rpubs.com/anonimo/1481677" target="_blank" rel="noopener" aria-label="Consumo energético: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><span class="vname">Consumo energético</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="vcard rv" style="--d:350ms" href="https://rpubs.com/anonimo/1481678" target="_blank" rel="noopener" aria-label="Pérdida (%): ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18"/><circle cx="7.5" cy="7.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/></svg></span><span class="vname">Pérdida (%)</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="vcard rv" style="--d:350ms" href="https://rpubs.com/anonimo/1481679" target="_blank" rel="noopener" aria-label="Pérdida estimada (bbl): ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s5 5.5 5 9.5a5 5 0 01-10 0C7 8.5 12 3 12 3zM9.5 13.5h5"/></svg></span><span class="vname">Pérdida estimada (bbl)</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="vcard rv" style="--d:350ms" href="https://rpubs.com/anonimo/1481680" target="_blank" rel="noopener" aria-label="Volumen entregado: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"/></svg></span><span class="vname">Volumen entregado</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="vcard rv" style="--d:350ms" href="https://rpubs.com/anonimo/1481682" target="_blank" rel="noopener" aria-label="Eficiencia operativa: ver en RPubs"><span class="vico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span class="vname">Eficiencia operativa</span><span class="vlink">Ver en RPubs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-      </div>
-    </section>
+
+    <section class="vars-sec" id="analisis-variables"></section>
   </div>
 </section>
 
-<!-- EN CONSTRUCCIÓN -->
 <section class="view mw" id="mapa" hidden>
   <div class="mw-in">
     <h2 class="titulo rv">Mapa Web</h2>
     <p class="lead rv">Mapa interactivo del proyecto, exportado desde QGIS. Acerca, mueve el mapa, activa o desactiva capas y toca los elementos para ver su información.</p>
     <div class="mw-marco rv">
       <iframe id="mw-frame" title="Mapa web interactivo del proyecto" src="qgis2web_2026_11_20-17_29_22_993636/index.html" loading="lazy" allowfullscreen></iframe>
-    </div>
-    <div class="mw-acc rv">
     </div>
   </div>
 </section>
@@ -355,31 +311,31 @@
     <h2 class="titulo rv">Nosotros</h2>
     <p class="lead rv">Somos el equipo que desarrolló este proyecto. Toca una tarjeta para abrir la hoja de vida en una pestaña nueva.</p>
     <div class="hv-grid rv">
-          <a class="hv-card" href="https://drive.google.com/file/d/1Ixz6uyPbENit7aKDbJlC6YYgh3qnwNjR/view" target="_blank" rel="noopener" aria-label="Hoja de vida de Gean Luigy Bone Pinargote (se abre en una pestaña nueva)">
-            <span class="hv-av" aria-hidden="true">GB</span>
-            <span class="hv-nom">Gean Luigy Bone Pinargote</span>
-            <span class="hv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Hoja de vida<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-          </a>
-          <a class="hv-card" href="https://drive.google.com/file/d/1GEoVjTPp62Glp-ZODGqKdYWcw2QB4JI7/view" target="_blank" rel="noopener" aria-label="Hoja de vida de Ana Cristina Carranco Aguilar (se abre en una pestaña nueva)">
-            <span class="hv-av" aria-hidden="true">AC</span>
-            <span class="hv-nom">Ana Cristina Carranco Aguilar</span>
-            <span class="hv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Hoja de vida<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-          </a>
-          <a class="hv-card" href="https://drive.google.com/file/d/1yRo46Um4VXhp8aGgTgpArBPudt5GFWYV/view" target="_blank" rel="noopener" aria-label="Hoja de vida de Emily Lugina Chicaiza Chiluisa (se abre en una pestaña nueva)">
-            <span class="hv-av" aria-hidden="true">EC</span>
-            <span class="hv-nom">Emily Lugina Chicaiza Chiluisa</span>
-            <span class="hv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Hoja de vida<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-          </a>
-          <a class="hv-card" href="https://drive.google.com/file/d/1fNeSks3yWD8CHH6uYVyE2k3si8xcuhXM/view" target="_blank" rel="noopener" aria-label="Hoja de vida de Dorian Andres Chuqui Cacarin (se abre en una pestaña nueva)">
-            <span class="hv-av" aria-hidden="true">DC</span>
-            <span class="hv-nom">Dorian Andres Chuqui Cacarin</span>
-            <span class="hv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Hoja de vida<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-          </a>
-          <a class="hv-card" href="https://drive.google.com/file/d/1I4B1xobQoLgWA1AGM-EOx1zfno-P9By-/view" target="_blank" rel="noopener" aria-label="Hoja de vida de Ana Mercedes Moreno Guananga (se abre en una pestaña nueva)">
-            <span class="hv-av" aria-hidden="true">AM</span>
-            <span class="hv-nom">Ana Mercedes Moreno Guananga</span>
-            <span class="hv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Hoja de vida<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-          </a>
+      <a class="hv-card" href="https://drive.google.com/file/d/1Ixz6uyPbENit7aKDbJlC6YYgh3qnwNjR/view" target="_blank" rel="noopener" aria-label="Hoja de vida de Gean Luigy Bone Pinargote (se abre en una pestaña nueva)">
+        <span class="hv-av" aria-hidden="true">GB</span>
+        <span class="hv-nom">Gean Luigy Bone Pinargote</span>
+        <span class="hv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Hoja de vida<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="hv-card" href="https://drive.google.com/file/d/1GEoVjTPp62Glp-ZODGqKdYWcw2QB4JI7/view" target="_blank" rel="noopener" aria-label="Hoja de vida de Ana Cristina Carranco Aguilar (se abre en una pestaña nueva)">
+        <span class="hv-av" aria-hidden="true">AC</span>
+        <span class="hv-nom">Ana Cristina Carranco Aguilar</span>
+        <span class="hv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Hoja de vida<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="hv-card" href="https://drive.google.com/file/d/1yRo46Um4VXhp8aGgTgpArBPudt5GFWYV/view" target="_blank" rel="noopener" aria-label="Hoja de vida de Emily Lugina Chicaiza Chiluisa (se abre en una pestaña nueva)">
+        <span class="hv-av" aria-hidden="true">EC</span>
+        <span class="hv-nom">Emily Lugina Chicaiza Chiluisa</span>
+        <span class="hv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Hoja de vida<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="hv-card" href="https://drive.google.com/file/d/1fNeSks3yWD8CHH6uYVyE2k3si8xcuhXM/view" target="_blank" rel="noopener" aria-label="Hoja de vida de Dorian Andres Chuqui Cacarin (se abre en una pestaña nueva)">
+        <span class="hv-av" aria-hidden="true">DC</span>
+        <span class="hv-nom">Dorian Andres Chuqui Cacarin</span>
+        <span class="hv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Hoja de vida<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="hv-card" href="https://drive.google.com/file/d/1I4B1xobQoLgWA1AGM-EOx1zfno-P9By-/view" target="_blank" rel="noopener" aria-label="Hoja de vida de Ana Mercedes Moreno Guananga (se abre en una pestaña nueva)">
+        <span class="hv-av" aria-hidden="true">AM</span>
+        <span class="hv-nom">Ana Mercedes Moreno Guananga</span>
+        <span class="hv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Hoja de vida<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
@@ -394,38 +350,33 @@
 </section>
 
 <footer class="pie-pagina">
-  <div class="contenedor-footer">
-    <div class="col-footer col-proy">
-      <h3>Proyecto</h3>
-      <p>Este proyecto aplica la estadística al transporte de petróleo mediante los oleoductos SOTE y OCP de Ecuador: volumen transportado, condiciones de operación y eficiencia.</p>
-    </div>
+  <div class="pie-card">
+    <div class="contenedor-footer">
+      <div class="col-footer">
+        <h3>Integrantes</h3>
+        <ul class="lista-integrantes">
+          <li>Gean Luigy Bone Pinargote</li>
+          <li>Ana Cristina Carranco Aguilar</li>
+          <li>Emily Lugina Chicaiza Chiluisa</li>
+          <li>Dorian Andres Chuqui Cacarin</li>
+          <li>Ana Mercedes Moreno Guananga</li>
+        </ul>
+        <a class="enlace-hv" href="#nosotros">Ver hojas de vida</a>
+      </div>
 
-    <div class="col-footer col-integrantes">
-      <h3>Integrantes</h3>
-      <ul class="lista-integrantes">
-        <li>Gean Luigy Bone Pinargote</li>
-        <li>Ana Cristina Carranco Aguilar</li>
-        <li>Emily Lugina Chicaiza Chiluisa</li>
-        <li>Dorian Andres Chuqui Cacarin</li>
-        <li>Ana Mercedes Moreno Guananga</li>
-      </ul>
-      <a class="enlace-hv" href="#nosotros">Ver hojas de vida</a>
-    </div>
-
-    <div class="col-footer col-contacto">
-      <h3>Contacto</h3>
-      <p>Universidad Central del Ecuador<br>Facultad de Ingeniería en Geología, Minas, Petróleos y Ambiental (FIGEMPA)<br>Quito, Ecuador</p>
-      <div class="redes-sociales">
-        <a href="https://www.instagram.com/figempa_uce/" target="_blank" rel="noopener" class="icono-red" aria-label="Instagram de FIGEMPA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zM12 8a4 4 0 100 8 4 4 0 000-8zM17.5 6.5h.01"/></svg></a>
-        <a href="https://www.facebook.com/Figempa/?locale=es_LA" target="_blank" rel="noopener" class="icono-red" aria-label="Facebook de FIGEMPA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
-        <a href="https://x.com/Figempa_UCE" target="_blank" rel="noopener" class="icono-red" aria-label="X de FIGEMPA"><svg viewBox="0 0 24 24" aria-hidden="true" class="rell"><path d="M4 4l7.2 9.6L4.4 20h2l5.6-5.3L16 20h4l-7.5-10L19.2 4h-2l-5 4.7L8 4z"/></svg></a>
+      <div class="col-footer">
+        <h3>Contacto</h3>
+        <p>Universidad Central del Ecuador<br>Facultad de Ingeniería en Geología, Minas, Petróleos y Ambiental (FIGEMPA)<br>Quito, Ecuador</p>
+        <div class="redes-sociales">
+          <a href="https://www.instagram.com/figempa_uce/" target="_blank" rel="noopener" class="icono-red" aria-label="Instagram de FIGEMPA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zM12 8a4 4 0 100 8 4 4 0 000-8zM17.5 6.5h.01"/></svg></a>
+          <a href="https://www.facebook.com/Figempa/?locale=es_LA" target="_blank" rel="noopener" class="icono-red" aria-label="Facebook de FIGEMPA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="https://x.com/Figempa_UCE" target="_blank" rel="noopener" class="icono-red" aria-label="X de FIGEMPA"><svg viewBox="0 0 24 24" aria-hidden="true" class="rell"><path d="M4 4l7.2 9.6L4.4 20h2l5.6-5.3L16 20h4l-7.5-10L19.2 4h-2l-5 4.7L8 4z"/></svg></a>
+        </div>
       </div>
     </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    <p>© 2026 Proyecto de Estadística. Todos los derechos reservados.</p>
+    <div class="footer-bottom">
+      <p>© 2026 Proyecto de Estadística · FIGEMPA – UCE. Todos los derechos reservados.</p>
+    </div>
   </div>
 </footer>
 </main>
