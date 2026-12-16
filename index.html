@@ -23,7 +23,7 @@
 
 <dialog id="fuentes">
   <h2>Fuentes de datos</h2>
-  <p style="margin-bottom:.9rem;color:var(--mut)">La base de trabajo es simulada. Estas fuentes son la referencia sobre el sector.</p>
+  <p style="margin-bottom:.9rem;color:var(--mut)">Estas fuentes son la referencia sobre el sector.</p>
   <ul>
     <li><a href="https://www.eppetroecuador.ec/wp-content/uploads/downloads/2026/01/INFORME-ESTADISTICO-MENSUAL-DICIEMBRE-2025-1.pdf" target="_blank" rel="noopener">EP Petroecuador: informe estadístico mensual, diciembre 2025</a></li>
     <li><a href="https://contenido.bce.fin.ec/documentos/Estadisticas/Hidrocarburos/ASP202504.pdf" target="_blank" rel="noopener">Banco Central del Ecuador: estadísticas de hidrocarburos</a></li>
@@ -132,7 +132,7 @@
       <div class="motiv-txt rv" style="--d:150ms">
         <p class="eyebrow">Universidad Central del Ecuador</p>
         <h3>¿Por qué este proyecto?</h3>
-        <p>Como estudiantes de la Universidad Central del Ecuador, desarrollamos este proyecto con la finalidad de <strong>aplicar los conocimientos estadísticos al análisis de situaciones reales</strong>, centrándonos en el transporte de crudo por oleoductos en el Ecuador y transformando los datos en información significativa y útil.</p>  
+        <p>Como estudiantes de la Universidad Central del Ecuador, desarrollamos este proyecto con la finalidad de <strong>aplicar los conocimientos estadísticos al análisis de situaciones reales</strong>, centrándonos en el transporte de crudo por oleoductos en el Ecuador y transformando los datos en información significativa y útil.</p>
         <p>A través de este trabajo, buscamos fortalecer nuestra capacidad de análisis e interpretación, así como evidenciar la importancia de la estadística en la <em>toma de decisiones fundamentadas</em>, la resolución de problemas y el desarrollo profesional en las áreas de geología, minas, petróleos y ambiente.</p>
         <a class="btn" href="https://www.uce.edu.ec/" target="_blank" rel="noopener">Universidad Central del Ecuador</a>
       </div>
@@ -148,7 +148,7 @@
     <div class="plan-grid">
       <article class="glass plan rv">
         <h3>Planteamiento del problema</h3>
-        <p>Las publicaciones sobre los oleoductos presentan sus indicadores por separado. Para practicar su comparación, este estudio utiliza una base simulada. Cada fila describe un día de operación en un tramo y reúne sus condiciones de presión, caudal, temperatura y volumen entregado.</p>
+        <p>Las publicaciones sobre los oleoductos presentan sus indicadores por separado. Para practicar su comparación. Cada fila describe un día de operación en un tramo y reúne sus condiciones de presión, caudal, temperatura y volumen entregado.</p>
         <button type="button" class="btn" id="ver-fuentes">Ver fuentes de datos</button>
       </article>
 
@@ -250,7 +250,7 @@
 
     <section class="rt-wrap" id="registros">
       <h3 class="sec-t rv">Registros de operación</h3>
-      <p class="sec-s rv">Primeras cinco filas de la hoja Datos_10000 · datos simulados</p>
+      <p class="sec-s rv">Primeras cinco filas de la hoja Datos</p>
       <div class="rt-scroll" tabindex="0" role="region" aria-label="Tabla de registros de operación; se desplaza horizontalmente">
         <table class="rt">
           <thead><tr><th scope="col">Fecha</th><th scope="col">Oleoducto</th><th scope="col">Tramo</th><th scope="col" class="num">Caudal (bbl/día)</th><th scope="col" class="num">Presión (psi)</th></tr></thead>
@@ -293,6 +293,69 @@
     </section>
 
     <section class="vars-sec" id="analisis-variables"></section>
+  </div>
+</section>
+
+<section class="view inf" id="inferencial" hidden>
+  <div class="inf-in">
+    <h2 class="titulo rv">Inferencial</h2>
+    <p class="lead rv">Comparación entre lo observado en los datos y el modelo de probabilidad ajustado a cada variable.</p>
+    <div class="inf-grid">
+      <article class="inf-card rv" style="--d:0ms">
+        <figure class="inf-fig"><img src="img/binomial.jpeg" alt="Gráfica: Registros intermitentes por bloque de 10, observado frente al modelo Binomial" loading="lazy"></figure>
+        <div class="inf-body">
+          <span class="inf-tag disc">Discreto</span>
+          <h3>Modelo binomial</h3>
+          <p>Registros intermitentes por bloque de 10.</p>
+          <a class="btn ghost" href="https://rpubs.com/anonimo/1483087" target="_blank" rel="noopener">Ver en RPubs</a>
+        </div>
+      </article>
+      <article class="inf-card rv" style="--d:100ms">
+        <figure class="inf-fig"><img src="img/uniforme.jpeg" alt="Gráfica: Año del registro, observado frente al modelo Uniforme" loading="lazy"></figure>
+        <div class="inf-body">
+          <span class="inf-tag disc">Discreto</span>
+          <h3>Uniforme</h3>
+          <p>Año del registro.</p>
+          <a class="btn ghost" href="https://rpubs.com/anonimo/1483091" target="_blank" rel="noopener">Ver en RPubs</a>
+        </div>
+      </article>
+      <article class="inf-card rv" style="--d:200ms">
+        <figure class="inf-fig"><img src="img/exponencial.jpeg" alt="Gráfica: Zona 2, cola de más de 3 h, observado frente al modelo Exponencial" loading="lazy"></figure>
+        <div class="inf-body">
+          <span class="inf-tag cont">Continuo</span>
+          <h3>Exponencial</h3>
+          <p>Zona 2: cola de más de 3 h.</p>
+          <a class="btn ghost" href="https://rpubs.com/anonimo/1483092" target="_blank" rel="noopener">Ver en RPubs</a>
+        </div>
+      </article>
+      <article class="inf-card rv" style="--d:0ms">
+        <figure class="inf-fig"><img src="img/normal.jpeg" alt="Gráfica: Oleoducto SOTE, observado frente al modelo Normal" loading="lazy"></figure>
+        <div class="inf-body">
+          <span class="inf-tag cont">Continuo</span>
+          <h3>Normal</h3>
+          <p>Oleoducto SOTE.</p>
+          <a class="btn ghost" href="https://rpubs.com/anonimo/1483092" target="_blank" rel="noopener">Ver en RPubs</a>
+        </div>
+      </article>
+      <article class="inf-card rv" style="--d:100ms">
+        <figure class="inf-fig"><img src="img/lognormal.jpeg" alt="Gráfica: Mantenimiento preventivo, observado frente al modelo Log-Normal" loading="lazy"></figure>
+        <div class="inf-body">
+          <span class="inf-tag cont">Continuo</span>
+          <h3>Log-normal</h3>
+          <p>Mantenimiento preventivo.</p>
+          <a class="btn ghost" href="https://rpubs.com/anonimo/1483094" target="_blank" rel="noopener">Ver en RPubs</a>
+        </div>
+      </article>
+      <article class="inf-card rv" style="--d:200ms">
+        <figure class="inf-fig"><img src="img/poisson.jpeg" alt="Gráfica: Incidentes por mes, observado frente al modelo Poisson" loading="lazy"></figure>
+        <div class="inf-body">
+          <span class="inf-tag disc">Discreto</span>
+          <h3>Modelo Poisson y geométrico</h3>
+          <p>Incidentes por mes.</p>
+          <a class="btn ghost" href="https://rpubs.com/anonimo/1483096" target="_blank" rel="noopener">Ver en RPubs</a>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
