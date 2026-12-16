@@ -403,6 +403,90 @@
   </div>
 </section>
 
+<section class="view herr" id="herramientas" hidden>
+  <div class="herr-in">
+    <h2 class="titulo rv">Herramientas utilizadas</h2>
+    <div class="herr-grid">
+      <article class="herr-card rv" style="--d:0ms">
+        <span class="herr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 17V7h4a3 3 0 010 6H9m4 0l3 4"/></svg></span>
+        <h3>R Studio</h3>
+        <p>Cálculo estadístico, modelos de probabilidad y reportes publicados en RPubs.</p>
+        <span class="herr-tag">Estadística</span>
+      </article>
+      <article class="herr-card rv" style="--d:90ms">
+        <span class="herr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
+        <h3>Visual Studio Code</h3>
+        <p>Editor para escribir el HTML, CSS y JavaScript del sitio.</p>
+        <span class="herr-tag">Desarrollo web</span>
+      </article>
+      <article class="herr-card rv" style="--d:180ms">
+        <span class="herr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10M18 9c0 5-6 4-11 8"/></svg></span>
+        <h3>GitHub</h3>
+        <p>Repositorio para guardar el código y controlar sus versiones.</p>
+        <span class="herr-tag">Control de versiones</span>
+      </article>
+      <article class="herr-card rv" style="--d:270ms">
+        <span class="herr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg></span>
+        <h3>QGIS</h3>
+        <p>Sistema de información geográfica para crear el mapa de ubicación y el mapa web.</p>
+        <span class="herr-tag">Cartografía</span>
+      </article>
+      <article class="herr-card rv" style="--d:360ms">
+        <span class="herr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 010-8 6 6 0 0111.5 1.5A3.5 3.5 0 0117 18zM10 12l-2 2 2 2M14 12l2 2-2 2"/></svg></span>
+        <h3>Google Colab</h3>
+        <p>Cuadernos de Python en la nube para procesar datos y entrenar modelos.</p>
+        <span class="herr-tag">Machine Learning</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="view ml" id="ml" hidden>
+  <div class="ml-in">
+    <h2 class="titulo rv">Machine Learning</h2>
+    <p class="lead rv">Modelos entrenados con los 10 000 registros simulados de SOTE y OCP. El 80 % se usa para entrenar y el 20 % para probar.</p>
+    <h3 class="rv">Modelos de regresión</h3>
+    <div class="ml-grid">
+      <article class="ml-card rv">
+        <h4>Consumo energético</h4>
+        <p>Predice el consumo estimado en kWh.</p>
+        <dl><dt>Variables de entrada</dt><dd>Distancia del tramo, caudal, presión y temperatura.</dd>
+        <dt>Modelos comparados</dt><dd>Regresión lineal, Ridge, árbol de decisión, bosque aleatorio y Gradient Boosting.</dd></dl>
+        <p class="ml-nota">Se compara cada modelo con el promedio y con la regresión lineal. Métricas: R², RMSE y MAE.</p>
+        <a class="btn" href="https://colab.research.google.com/drive/1PtwNiR5DZ37pqsN-1E_xEWEmrbj0soMp?usp=sharing#scrollTo=c007" target="_blank" rel="noopener">Ver modelo de regresión</a>
+      </article>
+      <article class="ml-card rv">
+        <h4>Pérdida en barriles</h4>
+        <p>Predice los barriles perdidos.</p>
+        <dl><dt>Variables de entrada</dt><dd>Volumen transportado, porcentaje de pérdida, caudal y horas de operación.</dd>
+        <dt>Modelos comparados</dt><dd>Regresión lineal, Ridge, árbol de decisión, bosque aleatorio y Gradient Boosting.</dd></dl>
+        <p class="ml-nota">La pérdida es una multiplicación (volumen × porcentaje): al añadir ese producto, el modelo lineal puede captarla.</p>
+        <a class="btn" href="https://colab.research.google.com/drive/1PtwNiR5DZ37pqsN-1E_xEWEmrbj0soMp?usp=sharing#scrollTo=c013" target="_blank" rel="noopener">Ver modelo de regresión</a>
+      </article>
+    </div>
+    <h3 class="rv">Modelos de clasificación</h3>
+    <div class="ml-grid">
+      <article class="ml-card rv">
+        <h4>Tramo del oleoducto</h4>
+        <p>Identifica a cuál de los 8 tramos pertenece un registro.</p>
+        <dl><dt>Variables de entrada</dt><dd>Caudal, presión, temperatura, gravedad API y consumo energético.</dd>
+        <dt>Modelos comparados</dt><dd>Regresión logística, KNN, árbol de decisión y bosque aleatorio, entre otros.</dd></dl>
+        <p class="ml-nota">No se usa la distancia porque revelaría el tramo (fuga de datos).</p>
+        <a class="btn" href="https://colab.research.google.com/drive/1PtwNiR5DZ37pqsN-1E_xEWEmrbj0soMp?usp=sharing#scrollTo=c018" target="_blank" rel="noopener">Ver modelo de clasificación</a>
+      </article>
+      <article class="ml-card rv">
+        <h4>Estado de operación</h4>
+        <p>Clasifica un registro como Operativo o Intermitente.</p>
+        <dl><dt>Variables de entrada</dt><dd>Horas de interrupción, pérdida, caudal, presión, temperatura y consumo.</dd>
+        <dt>Modelos comparados</dt><dd>Regresión logística y árbol de decisión, entre otros.</dd></dl>
+        <p class="ml-nota">Solo cerca del 10 % es Intermitente, por eso se evalúan sensibilidad, precisión, F1 y AUC.</p>
+        <a class="btn" href="https://colab.research.google.com/drive/1PtwNiR5DZ37pqsN-1E_xEWEmrbj0soMp?usp=sharing#scrollTo=c024" target="_blank" rel="noopener">Ver modelo de clasificación</a>
+      </article>
+    </div>
+    <p class="ml-pie"></p>
+  </div>
+</section>
+
 <section class="view obra" id="construccion" hidden>
   <div class="obra-in">
     <div class="franja" aria-hidden="true"></div>

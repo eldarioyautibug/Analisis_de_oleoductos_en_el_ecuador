@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis estadístico del transporte de petróleo mediante oleoductos en Ecuador</title>
+<meta name="description" content="Proyecto académico FIGEMPA – UCE: análisis estadístico, mapa y Machine Learning aplicados al transporte de crudo por los oleoductos SOTE y OCP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<dialog id="aviso">
+  <h2>Importante</h2>
+  <p>Este proyecto tiene un carácter <strong>exclusivamente académico</strong>.</p>
+  <button type="button" class="btn" id="aviso-ok">Entendido</button>
+</dialog>
+
+<dialog id="fuentes">
+  <h2>Fuentes de datos</h2>
+  <p style="margin-bottom:.9rem;color:var(--mut)">Estas fuentes son la referencia sobre el sector.</p>
+  <ul>
+    <li><a href="https://www.eppetroecuador.ec/wp-content/uploads/downloads/2026/01/INFORME-ESTADISTICO-MENSUAL-DICIEMBRE-2025-1.pdf" target="_blank" rel="noopener">EP Petroecuador: informe estadístico mensual, diciembre 2025</a></li>
+    <li><a href="https://contenido.bce.fin.ec/documentos/Estadisticas/Hidrocarburos/ASP202504.pdf" target="_blank" rel="noopener">Banco Central del Ecuador: estadísticas de hidrocarburos</a></li>
+    <li><a href="https://www.ocpecuador.com/servicios/transporte-de-crudo-pesado/" target="_blank" rel="noopener">OCP Ecuador: transporte de crudo pesado</a></li>
+    <li><a href="https://www.ocpecuador.com/" target="_blank" rel="noopener">OCP Ecuador: sitio oficial</a></li>
+  </ul>
+  <button type="button" class="btn" id="fuentes-ok">Cerrar</button>
+</dialog>
+
+<button class="burger" id="burger" aria-expanded="false" aria-controls="side">Menú</button>
+
+<aside class="side" id="side">
+  <a class="brand" href="#inicio">
+    <img src="img/logofigempa.avif" alt="Logo FIGEMPA" onerror="this.remove()">
+    <strong>Proyecto Estadístico</strong>
+    <small>Transporte de crudo por oleoductos en Ecuador</small>
+  </a>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a href="#inicio" data-route="inicio">Inicio</a></li>
+      <li><a href="#introduccion" data-route="introduccion">Introducción</a></li>
+      <li><a href="#mapa" data-route="mapa">Mapa Web</a></li>
+      <li><a href="#descriptiva" data-route="descriptiva">Descriptiva</a></li>
+      <li><a href="#inferencial" data-route="inferencial">Inferencial</a></li>
+      <li><a href="#regresion" data-route="regresion">Regresión</a></li>
+      <li><a href="#ml" data-route="ml">Machine Learning</a></li>
+      <li class="more">
+        <button type="button" id="more-btn" aria-expanded="false" aria-controls="more-list">Más</button>
+        <ul id="more-list" hidden>
+          <li><a href="#nosotros" data-route="nosotros">Nosotros</a></li>
+          <li><a href="#herramientas" data-route="herramientas">Herramientas Usadas</a></li>
+          <li><a href="#conclusiones" data-route="conclusiones">Conclusiones</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</aside>
+
+<main>
+
+<section class="view" id="inicio">
+  <header class="hero" id="hero">
+    <div class="bg" id="bg">
+      <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="Video/fondo.mp4.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="glow"></div>
+    <div class="hero-in">
+      <span class="badge"><i></i>Proyecto académico FIGEMPA – UCE</span>
+      <h1 id="titulo">Análisis estadístico del transporte de petróleo mediante oleoductos en Ecuador</h1>
+      <ul class="stats"><li><b>8</b>tramos</li><li><b>2015–2025</b>periodo</li><li><b>2</b>oleoductos</li></ul>
+    </div>
+    <span class="scroll" aria-hidden="true"></span>
+  </header>
+
+  <section class="ruta" id="ruta">
+    <div class="ruta-in">
+      <div class="rv">
+        <h2>La ruta del crudo, de Lago Agrio a Esmeraldas</h2>
+        <p class="lead">Dos oleoductos cruzan la cordillera. Elige uno, toca una estación o recorre el trazado con el control inferior. Los trazados y las altitudes son esquemáticos.</p>
+      </div>
+      <div class="ruta-grid">
+        <div class="mapa" id="mapa-box"></div>
+        <div class="panel rv">
+          <div class="modos" role="group" aria-label="Oleoducto">
+            <button type="button" data-modo="todos" aria-pressed="true">Ambos</button>
+            <button type="button" data-modo="sote" aria-pressed="false">SOTE</button>
+            <button type="button" data-modo="ocp" aria-pressed="false">OCP</button>
+          </div>
+          <h3 id="p-tit">Dos rutas, un mismo destino</h3>
+          <p class="sub" id="p-sub">SOTE y OCP</p>
+          <p id="p-txt">Ambos llevan el crudo del Oriente amazónico hasta la costa de Esmeraldas.</p>
+          <div class="rec">
+            <label for="rec">Recorrido esquemático del SOTE</label>
+            <input type="range" id="rec" min="0" max="1000" value="0">
+            <div class="lect"><output id="alt">≈ 300 m</output><span id="lugar">Lago Agrio</span></div>
+            <svg id="perfil" viewBox="0 0 400 120" role="img" aria-label="Perfil de altitud esquemático del SOTE"></svg>
+            <button type="button" class="btn ghost" id="play">Reproducir recorrido</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mvband">
+    <div class="mv">
+      <article class="tilt rv" style="--d:0ms">
+        <h2>Misión</h2>
+        <p>Evaluar con herramientas estadísticas y computacionales el transporte de petróleo por oleoductos en Ecuador, analizando el volumen transportado, las condiciones de operación y la eficiencia, para aportar conocimiento académico al sector hidrocarburífero.</p>
+      </article>
+      <article class="tilt rv" style="--d:150ms">
+        <h2>Visión</h2>
+        <p>Ser una referencia académica en el análisis de datos del transporte de crudo en el país, integrando visualización y aprendizaje automático para entender cómo opera la red de oleoductos y dónde puede mejorar.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="motiv" id="motivacion">
+    <h2 class="centro rv">Motivación del proyecto</h2>
+    <div class="motiv-grid">
+      <figure class="foto rv">
+        <img src="img/universidad.jpg" alt="Facultad de Ingeniería en Geología, Minas, Petróleos y Ambiental de la Universidad Central del Ecuador" loading="lazy">
+        <figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>FIGEMPA</figcaption>
+      </figure>
+      <div class="motiv-txt rv" style="--d:150ms">
+        <p class="eyebrow">Universidad Central del Ecuador</p>
+        <h3>¿Por qué este proyecto?</h3>
+        <p>Como estudiantes de la Universidad Central del Ecuador, desarrollamos este proyecto con la finalidad de <strong>aplicar los conocimientos estadísticos al análisis de situaciones reales</strong>, centrándonos en el transporte de crudo por oleoductos en el Ecuador y transformando los datos en información significativa y útil.</p>
+        <p>A través de este trabajo, buscamos fortalecer nuestra capacidad de análisis e interpretación, así como evidenciar la importancia de la estadística en la <em>toma de decisiones fundamentadas</em>, la resolución de problemas y el desarrollo profesional en las áreas de geología, minas, petróleos y ambiente.</p>
+        <a class="btn" href="https://www.uce.edu.ec/" target="_blank" rel="noopener">Universidad Central del Ecuador</a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<section class="view intro" id="introduccion" hidden>
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="intro-in">
+    <h2 class="titulo rv">Introducción</h2>
+
+    <div class="plan-grid">
+      <article class="glass plan rv">
+        <h3>Planteamiento del problema</h3>
+        <p>Las publicaciones sobre los oleoductos presentan sus indicadores por separado. Para practicar su comparación. Cada fila describe un día de operación en un tramo y reúne sus condiciones de presión, caudal, temperatura y volumen entregado.</p>
+        <button type="button" class="btn" id="ver-fuentes">Ver fuentes de datos</button>
+      </article>
+
+      <div class="borde rv" style="--d:120ms">
+        <article class="general">
+          <h3>Objetivo general</h3>
+          <p>Aplicar herramientas estadísticas y de Machine Learning para evaluar el transporte de petróleo mediante oleoductos en Ecuador, a partir de datos de volumen, operación y eficiencia, mediante herramientas computacionales.</p>
+        </article>
+      </div>
+    </div>
+
+    <section class="esp">
+      <h3 class="esp-t rv">Objetivos específicos</h3>
+      <ol class="esp-grid">
+        <li class="rv" style="--d:0ms">Conocer la situación actual del transporte de crudo por oleoductos en Ecuador, a través de sus características más importantes y medidas estadísticas.</li>
+        <li class="rv" style="--d:120ms">Emplear un modelo de probabilidad para establecer conclusiones sobre el volumen transportado y las condiciones de operación a partir de los resultados de la muestra.</li>
+        <li class="rv" style="--d:240ms">Deducir relaciones entre las variables del transporte por oleoducto, como caudal, presión, temperatura, consumo energético y pérdidas, con el fin de realizar estimaciones.</li>
+      </ol>
+    </section>
+
+    <section class="visor-sec" id="ubicacion">
+      <div class="visor-txt rv">
+        <span class="badge"><i></i>Visualización</span>
+        <h3 class="contorno">Mapa de ubicación</h3>
+        <p>Explora el mapa con los controles de zoom o descárgalo en formato PDF para revisarlo en alta resolución.</p>
+        <div class="botones">
+          <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1B_QqrfrO2ffhjMB3pRrMP0IvLPbkwcgp" target="_blank" rel="noopener">Descargar PDF</a>
+          <a class="btn ghost" href="https://drive.google.com/file/d/1B_QqrfrO2ffhjMB3pRrMP0IvLPbkwcgp/view?usp=sharing" target="_blank" rel="noopener">Abrir en Google Drive</a>
+        </div>
+      </div>
+      <figure class="visor rv" id="visor" style="--d:150ms">
+        <div class="visor-vp" id="visor-vp" tabindex="0" aria-label="Mapa de ubicación. Arrastra para moverlo y usa los botones para acercar o alejar">
+          <img id="mapa-img" src="img/mapa_qgsi_img.png" alt="Mapa de ubicación del proyecto, con leyenda, simbología, norte y escala" draggable="false">
+        </div>
+        <div class="visor-ctl" role="group" aria-label="Controles de zoom">
+          <button type="button" id="z-menos" aria-label="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg></button>
+          <output id="z-val" aria-live="polite">100%</output>
+          <button type="button" id="z-mas" aria-label="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></button>
+          <span class="sep" aria-hidden="true"></span>
+          <button type="button" id="z-reset" aria-label="Restablecer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg></button>
+          <button type="button" id="z-full" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+      </figure>
+    </section>
+  </div>
+</section>
+
+<section class="view desc" id="descriptiva" hidden>
+  <div class="desc-in">
+    <header class="rv">
+      <h2 class="titulo">Conceptos básicos</h2>
+    </header>
+
+    <div class="cc-grid">
+      <article class="cc rv" style="--d:0ms">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
+        <h3>Población</h3>
+        <p>Todos los registros diarios de operación de los tramos de los oleoductos SOTE y OCP incluidos en la base de datos, entre 2015 y 2025.</p>
+        <div class="plato"><span class="et">Simbólico</span>
+          <p class="mat"><i>N</i> = 10 000 registros</p>
+          <p class="o">o</p>
+          <p class="mat"><i>P</i> = { <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>, …, <i>x</i><sub>10 000</sub> }</p>
+          <p class="nota">donde <i>x</i><sub>i</sub> representa cada registro de la base.</p></div>
+      </article>
+
+      <article class="cc rv" style="--d:120ms">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span>
+        <h3>Muestra</h3>
+        <p>Conjunto de registros utilizados para el análisis. Se extrae con muestreo aleatorio estratificado, con un estrato por tramo y afijación proporcional.</p>
+        <div class="plato"><span class="et">Simbólico</span>
+          <p class="mat"><i>n</i><sub>0</sub> = <i>Z</i>² · <i>p</i> · <i>q</i> / <i>e</i>² ≈ 384,16</p>
+          <p class="mat"><i>n</i> = <i>n</i><sub>0</sub> / (1 + (<i>n</i><sub>0</sub> − 1) / <i>N</i>) ≈ 370</p>
+          <p class="o">o</p>
+          <p class="mat"><i>M</i> = { <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>, …, <i>x</i><sub>370</sub> }</p>
+          <p class="nota">con 95 % de confianza, 5 % de error y <i>p</i> = 0,5.</p></div>
+      </article>
+
+      <article class="cc rv" style="--d:240ms">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span>
+        <h3>Individuo</h3>
+        <p>Cada registro de la base: un día de operación de un tramo de oleoducto, descrito por 21 variables como caudal, presión, temperatura y pérdidas.</p>
+        <div class="plato"><span class="et">Simbólico</span>
+          <p class="mat"><i>x</i><sub>i</sub></p>
+          <p class="nota">donde <i>i</i> = 1, 2, 3, …, <i>N</i></p></div>
+      </article>
+
+      <article class="cc caso rv">
+        <div>
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h6"/></svg></span>
+          <h3>Caso de estudio</h3>
+          <p>Análisis estadístico del transporte de crudo por los oleoductos SOTE y OCP, considerando sus variables de operación, de ubicación y temporales.</p>
+        </div>
+        <div class="plato"><span class="et">Simbólico</span>
+          <p class="mat">CE = <i>f</i>(Oleoducto, Tramo, Caudal, Presión, Temperatura, Fecha)</p>
+          <p class="o">o de forma más simple</p>
+          <p class="mat">CE = Análisis del transporte de crudo por oleoductos</p></div>
+      </article>
+    </div>
+
+    <section class="rt-wrap" id="registros">
+      <h3 class="sec-t rv">Registros de operación</h3>
+      <p class="sec-s rv">Primeras cinco filas de la hoja Datos</p>
+      <div class="rt-scroll" tabindex="0" role="region" aria-label="Tabla de registros de operación; se desplaza horizontalmente">
+        <table class="rt">
+          <thead><tr><th scope="col">Fecha</th><th scope="col">Oleoducto</th><th scope="col">Tramo</th><th scope="col" class="num">Caudal (bbl/día)</th><th scope="col" class="num">Presión (psi)</th></tr></thead>
+          <tbody>
+            <tr><td>2015-01-01</td><td><span class="tag ocp">OCP</span></td><td>Nueva Loja–Cayagomo</td><td class="num">179 400.12</td><td class="num">895.73</td></tr>
+            <tr><td>2015-01-02</td><td><span class="tag ocp">OCP</span></td><td>Sardinas–Chiquilpe</td><td class="num">183 414.04</td><td class="num">913.85</td></tr>
+            <tr><td>2015-01-02</td><td><span class="tag ocp">OCP</span></td><td>Chiquilpe–Esmeraldas</td><td class="num">195 445.08</td><td class="num">938.86</td></tr>
+            <tr><td>2015-01-02</td><td><span class="tag sote">SOTE</span></td><td>Lago Agrio–Baeza</td><td class="num">395 727.98</td><td class="num">767.49</td></tr>
+            <tr><td>2015-01-02</td><td><span class="tag sote">SOTE</span></td><td>Quito–Balao</td><td class="num">420 919.41</td><td class="num">770.16</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <a class="rt-link" href="https://docs.google.com/spreadsheets/d/1ZUHq1P4eau_mS5CX6ScuvOBhKumUSWM_/edit?usp=sharing" target="_blank" rel="noopener">Abrir los 10 000 registros en Excel ↗</a>
+    </section>
+
+    <section class="tv-wrap" id="tabla-variables">
+      <h3 class="sec-t rv">Tabla de variables</h3>
+      <p class="sec-s rv">Haz clic en una variable para ver su ficha: tipo, dominio, rango, unidad y escala de medición.</p>
+      <div class="tv-tools">
+        <input type="search" id="tv-q" placeholder="Buscar en la tabla…" aria-label="Buscar en la tabla de variables">
+        <div class="seg" role="group" aria-label="Filtrar por tipo de variable">
+          <button type="button" data-tv="todas" aria-pressed="true">Todas</button>
+          <button type="button" data-tv="cual" aria-pressed="false">Cualitativas</button>
+          <button type="button" data-tv="cuan" aria-pressed="false">Cuantitativas</button>
+        </div>
+        <button type="button" class="btn ghost mini" id="tv-toggle">Abrir todas</button>
+        <output id="tv-n" aria-live="polite">21 variables</output>
+      </div>
+      <div class="acc">
+        <div class="acc-head" aria-hidden="true"><span>Variable</span><span>Tipo</span><span>Unidad de medida</span></div>
+        <div id="tv-list"></div>
+        <p class="tv-vacio" id="tv-vacio" hidden>Ninguna variable coincide con la búsqueda.</p>
+      </div>
+      <div class="tv-excel">
+        <a class="btn" href="https://docs.google.com/spreadsheets/d/1ZUHq1P4eau_mS5CX6ScuvOBhKumUSWM_/edit?usp=sharing" target="_blank" rel="noopener" aria-label="Abrir la tabla de variables en Excel (se abre en una pestaña nueva)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M9.5 12.5l5 5M14.5 12.5l-5 5"/></svg>
+          Abrir tabla en Excel
+        </a>
+      </div>
+    </section>
+
+    <section class="vars-sec" id="analisis-variables"></section>
+  </div>
+</section>
+
+<section class="view inf" id="inferencial" hidden>
+  <div class="inf-in">
+    <h2 class="titulo rv">Inferencial</h2>
+    <p class="lead rv">Comparación entre lo observado en los datos y el modelo de probabilidad ajustado a cada variable.</p>
+    <div class="inf-grid">
+      <article class="inf-card rv" style="--d:0ms">
+        <figure class="inf-fig"><img src="img/binomial.jpeg" alt="Gráfica: Registros intermitentes por bloque de 10, observado frente al modelo Binomial" loading="lazy"></figure>
+        <div class="inf-body">
+          <span class="inf-tag disc">Discreto</span>
+          <h3>Modelo binomial</h3>
+          <p>Registros intermitentes por bloque de 10.</p>
+          <a class="btn ghost" href="https://rpubs.com/anonimo/1483087" target="_blank" rel="noopener">Ver en RPubs</a>
+        </div>
+      </article>
+      <article class="inf-card rv" style="--d:100ms">
+        <figure class="inf-fig"><img src="img/uniforme.jpeg" alt="Gráfica: Año del registro, observado frente al modelo Uniforme" loading="lazy"></figure>
+        <div class="inf-body">
+          <span class="inf-tag disc">Discreto</span>
+          <h3>Uniforme</h3>
+          <p>Año del registro.</p>
+          <a class="btn ghost" href="https://rpubs.com/anonimo/1483091" target="_blank" rel="noopener">Ver en RPubs</a>
+        </div>
+      </article>
+      <article class="inf-card rv" style="--d:200ms">
+        <figure class="inf-fig"><img src="img/exponencial.jpeg" alt="Gráfica: Zona 2, cola de más de 3 h, observado frente al modelo Exponencial" loading="lazy"></figure>
+        <div class="inf-body">
+          <span class="inf-tag cont">Continuo</span>
+          <h3>Exponencial</h3>
+          <p>Zona 2: cola de más de 3 h.</p>
+          <a class="btn ghost" href="https://rpubs.com/anonimo/1483092" target="_blank" rel="noopener">Ver en RPubs</a>
+        </div>
+      </article>
+      <article class="inf-card rv" style="--d:0ms">
+        <figure class="inf-fig"><img src="img/normal.jpeg" alt="Gráfica: Oleoducto SOTE, observado frente al modelo Normal" loading="lazy"></figure>
+        <div class="inf-body">
+          <span class="inf-tag cont">Continuo</span>
+          <h3>Normal</h3>
+          <p>Oleoducto SOTE.</p>
+          <a class="btn ghost" href="https://rpubs.com/anonimo/1483092" target="_blank" rel="noopener">Ver en RPubs</a>
+        </div>
+      </article>
+      <article class="inf-card rv" style="--d:100ms">
+        <figure class="inf-fig"><img src="img/lognormal.jpeg" alt="Gráfica: Mantenimiento preventivo, observado frente al modelo Log-Normal" loading="lazy"></figure>
+        <div class="inf-body">
+          <span class="inf-tag cont">Continuo</span>
+          <h3>Log-normal</h3>
+          <p>Mantenimiento preventivo.</p>
+          <a class="btn ghost" href="https://rpubs.com/anonimo/1483094" target="_blank" rel="noopener">Ver en RPubs</a>
+        </div>
+      </article>
+      <article class="inf-card rv" style="--d:200ms">
+        <figure class="inf-fig"><img src="img/poisson.jpeg" alt="Gráfica: Incidentes por mes, observado frente al modelo Poisson" loading="lazy"></figure>
+        <div class="inf-body">
+          <span class="inf-tag disc">Discreto</span>
+          <h3>Modelo Poisson y geométrico</h3>
+          <p>Incidentes por mes.</p>
+          <a class="btn ghost" href="https://rpubs.com/anonimo/1483096" target="_blank" rel="noopener">Ver en RPubs</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="view mw" id="mapa" hidden>
+  <div class="mw-in">
+    <h2 class="titulo rv">Mapa Web</h2>
+    <p class="lead rv">Mapa interactivo del proyecto, exportado desde QGIS. Acerca, mueve el mapa, activa o desactiva capas y toca los elementos para ver su información.</p>
+    <div class="mw-marco rv">
+      <iframe id="mw-frame" title="Mapa web interactivo del proyecto" src="qgis2web_2026_11_20-17_29_22_993636/index.html" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="view nos" id="nosotros" hidden>
+  <div class="nos-in">
+    <h2 class="titulo rv">Nosotros</h2>
+    <p class="lead rv">Somos el equipo que desarrolló este proyecto. Toca una tarjeta para abrir la hoja de vida en una pestaña nueva.</p>
+    <div class="hv-grid rv">
+      <a class="hv-card" href="https://drive.google.com/file/d/1Ixz6uyPbENit7aKDbJlC6YYgh3qnwNjR/view" target="_blank" rel="noopener" aria-label="Hoja de vida de Gean Luigy Bone Pinargote (se abre en una pestaña nueva)">
+        <span class="hv-av" aria-hidden="true">GB</span>
+        <span class="hv-nom">Gean Luigy Bone Pinargote</span>
+        <span class="hv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Hoja de vida<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="hv-card" href="https://drive.google.com/file/d/1GEoVjTPp62Glp-ZODGqKdYWcw2QB4JI7/view" target="_blank" rel="noopener" aria-label="Hoja de vida de Ana Cristina Carranco Aguilar (se abre en una pestaña nueva)">
+        <span class="hv-av" aria-hidden="true">AC</span>
+        <span class="hv-nom">Ana Cristina Carranco Aguilar</span>
+        <span class="hv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Hoja de vida<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="hv-card" href="https://drive.google.com/file/d/1yRo46Um4VXhp8aGgTgpArBPudt5GFWYV/view" target="_blank" rel="noopener" aria-label="Hoja de vida de Emily Lugina Chicaiza Chiluisa (se abre en una pestaña nueva)">
+        <span class="hv-av" aria-hidden="true">EC</span>
+        <span class="hv-nom">Emily Lugina Chicaiza Chiluisa</span>
+        <span class="hv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Hoja de vida<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="hv-card" href="https://drive.google.com/file/d/1fNeSks3yWD8CHH6uYVyE2k3si8xcuhXM/view" target="_blank" rel="noopener" aria-label="Hoja de vida de Dorian Andres Chuqui Cacarin (se abre en una pestaña nueva)">
+        <span class="hv-av" aria-hidden="true">DC</span>
+        <span class="hv-nom">Dorian Andres Chuqui Cacarin</span>
+        <span class="hv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Hoja de vida<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="hv-card" href="https://drive.google.com/file/d/1I4B1xobQoLgWA1AGM-EOx1zfno-P9By-/view" target="_blank" rel="noopener" aria-label="Hoja de vida de Ana Mercedes Moreno Guananga (se abre en una pestaña nueva)">
+        <span class="hv-av" aria-hidden="true">AM</span>
+        <span class="hv-nom">Ana Mercedes Moreno Guananga</span>
+        <span class="hv-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Hoja de vida<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="view herr" id="herramientas" hidden>
+  <div class="herr-in">
+    <h2 class="titulo rv">Herramientas utilizadas</h2>
+    <div class="herr-grid">
+      <article class="herr-card rv" style="--d:0ms">
+        <span class="herr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 17V7h4a3 3 0 010 6H9m4 0l3 4"/></svg></span>
+        <h3>R Studio</h3>
+        <p>Cálculo estadístico, modelos de probabilidad y reportes publicados en RPubs.</p>
+        <span class="herr-tag">Estadística</span>
+      </article>
+      <article class="herr-card rv" style="--d:90ms">
+        <span class="herr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
+        <h3>Visual Studio Code</h3>
+        <p>Editor para escribir el HTML, CSS y JavaScript del sitio.</p>
+        <span class="herr-tag">Desarrollo web</span>
+      </article>
+      <article class="herr-card rv" style="--d:180ms">
+        <span class="herr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10M18 9c0 5-6 4-11 8"/></svg></span>
+        <h3>GitHub</h3>
+        <p>Repositorio para guardar el código y controlar sus versiones.</p>
+        <span class="herr-tag">Control de versiones</span>
+      </article>
+      <article class="herr-card rv" style="--d:270ms">
+        <span class="herr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg></span>
+        <h3>QGIS</h3>
+        <p>Sistema de información geográfica para crear el mapa de ubicación y el mapa web.</p>
+        <span class="herr-tag">Cartografía</span>
+      </article>
+      <article class="herr-card rv" style="--d:360ms">
+        <span class="herr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 010-8 6 6 0 0111.5 1.5A3.5 3.5 0 0117 18zM10 12l-2 2 2 2M14 12l2 2-2 2"/></svg></span>
+        <h3>Google Colab</h3>
+        <p>Cuadernos de Python en la nube para procesar datos y entrenar modelos.</p>
+        <span class="herr-tag">Machine Learning</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="view ml" id="ml" hidden>
+  <div class="ml-in">
+    <h2 class="titulo rv">Machine Learning</h2>
+    <p class="lead rv">Modelos entrenados con los 10 000 registros simulados de SOTE y OCP. El 80 % se usa para entrenar y el 20 % para probar.</p>
+    <h3 class="rv">Modelos de regresión</h3>
+    <div class="ml-grid">
+      <article class="ml-card rv">
+        <h4>Consumo energético</h4>
+        <p>Predice el consumo estimado en kWh.</p>
+        <dl><dt>Variables de entrada</dt><dd>Distancia del tramo, caudal, presión y temperatura.</dd>
+        <dt>Modelos comparados</dt><dd>Regresión lineal, Ridge, árbol de decisión, bosque aleatorio y Gradient Boosting.</dd></dl>
+        <p class="ml-nota">Se compara cada modelo con el promedio y con la regresión lineal. Métricas: R², RMSE y MAE.</p>
+      </article>
+      <article class="ml-card rv">
+        <h4>Pérdida en barriles</h4>
+        <p>Predice los barriles perdidos.</p>
+        <dl><dt>Variables de entrada</dt><dd>Volumen transportado, porcentaje de pérdida, caudal y horas de operación.</dd>
+        <dt>Modelos comparados</dt><dd>Regresión lineal, Ridge, árbol de decisión, bosque aleatorio y Gradient Boosting.</dd></dl>
+        <p class="ml-nota">La pérdida es una multiplicación (volumen × porcentaje): al añadir ese producto, el modelo lineal puede captarla.</p>
+      </article>
+    </div>
+    <h3 class="rv">Modelos de clasificación</h3>
+    <div class="ml-grid">
+      <article class="ml-card rv">
+        <h4>Tramo del oleoducto</h4>
+        <p>Identifica a cuál de los 8 tramos pertenece un registro.</p>
+        <dl><dt>Variables de entrada</dt><dd>Caudal, presión, temperatura, gravedad API y consumo energético.</dd>
+        <dt>Modelos comparados</dt><dd>Regresión logística, KNN, árbol de decisión y bosque aleatorio, entre otros.</dd></dl>
+        <p class="ml-nota">No se usa la distancia porque revelaría el tramo (fuga de datos).</p>
+      </article>
+      <article class="ml-card rv">
+        <h4>Estado de operación</h4>
+        <p>Clasifica un registro como Operativo o Intermitente.</p>
+        <dl><dt>Variables de entrada</dt><dd>Horas de interrupción, pérdida, caudal, presión, temperatura y consumo.</dd>
+        <dt>Modelos comparados</dt><dd>Regresión logística y árbol de decisión, entre otros.</dd></dl>
+        <p class="ml-nota">Solo cerca del 10 % es Intermitente, por eso se evalúan sensibilidad, precisión, F1 y AUC.</p>
+      </article>
+    </div>
+    <p class="ml-pie"></p>
+  </div>
+</section>
+
+<section class="view obra" id="construccion" hidden>
+  <div class="obra-in">
+    <div class="franja" aria-hidden="true"></div>
+    <h2 class="titulo">En construcción</h2>
+    <p>La sección «<span id="c-nombre"></span>» se publicará cuando avance el análisis.</p>
+    <a class="btn" href="#inicio">Volver al inicio</a>
+  </div>
+</section>
+
+<footer class="pie-pagina">
+  <div class="pie-card">
+    <div class="contenedor-footer">
+      <div class="col-footer">
+        <h3>Integrantes</h3>
+        <ul class="lista-integrantes">
+          <li>Gean Luigy Bone Pinargote</li>
+          <li>Ana Cristina Carranco Aguilar</li>
+          <li>Emily Lugina Chicaiza Chiluisa</li>
+          <li>Dorian Andres Chuqui Cacarin</li>
+          <li>Ana Mercedes Moreno Guananga</li>
+        </ul>
+        <a class="enlace-hv" href="#nosotros">Ver hojas de vida</a>
+      </div>
+
+      <div class="col-footer">
+        <h3>Contacto</h3>
+        <p>Universidad Central del Ecuador<br>Facultad de Ingeniería en Geología, Minas, Petróleos y Ambiental (FIGEMPA)<br>Quito, Ecuador</p>
+        <div class="redes-sociales">
+          <a href="https://www.instagram.com/figempa_uce/" target="_blank" rel="noopener" class="icono-red" aria-label="Instagram de FIGEMPA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zM12 8a4 4 0 100 8 4 4 0 000-8zM17.5 6.5h.01"/></svg></a>
+          <a href="https://www.facebook.com/Figempa/?locale=es_LA" target="_blank" rel="noopener" class="icono-red" aria-label="Facebook de FIGEMPA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="https://x.com/Figempa_UCE" target="_blank" rel="noopener" class="icono-red" aria-label="X de FIGEMPA"><svg viewBox="0 0 24 24" aria-hidden="true" class="rell"><path d="M4 4l7.2 9.6L4.4 20h2l5.6-5.3L16 20h4l-7.5-10L19.2 4h-2l-5 4.7L8 4z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Proyecto de Estadística · FIGEMPA – UCE. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
