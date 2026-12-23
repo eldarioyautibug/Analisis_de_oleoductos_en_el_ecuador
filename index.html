@@ -441,60 +441,7 @@
   </div>
 </section>
 
-<section class="view ml" id="ml" hidden>
-  <div class="ml-in">
-    <h2 class="titulo rv">Machine Learning</h2>
-    <p class="lead rv">Modelos entrenados con los 10 000 registros simulados de SOTE y OCP. El 80 % se usa para entrenar y el 20 % para probar.</p>
-    <h3 class="rv">Modelos de regresión</h3>
-    <div class="ml-grid">
-      <article class="ml-card rv">
-        <h4>Consumo energético</h4>
-        <p>Predice el consumo estimado en kWh.</p>
-        <dl><dt>Variables de entrada</dt><dd>Distancia del tramo, caudal, presión y temperatura.</dd>
-        <dt>Modelos comparados</dt><dd>Regresión lineal, Ridge, árbol de decisión, bosque aleatorio y Gradient Boosting.</dd></dl>
-        <p class="ml-nota">Se compara cada modelo con el promedio y con la regresión lineal. Métricas: R², RMSE y MAE.</p>
-        <a class="btn" href="https://colab.research.google.com/drive/1PtwNiR5DZ37pqsN-1E_xEWEmrbj0soMp?usp=sharing#scrollTo=c007" target="_blank" rel="noopener">Ver modelo de regresión</a>
-      </article>
-      <article class="ml-card rv">
-        <h4>Pérdida en barriles</h4>
-        <p>Predice los barriles perdidos.</p>
-        <dl><dt>Variables de entrada</dt><dd>Volumen transportado, porcentaje de pérdida, caudal y horas de operación.</dd>
-        <dt>Modelos comparados</dt><dd>Regresión lineal, Ridge, árbol de decisión, bosque aleatorio y Gradient Boosting.</dd></dl>
-        <p class="ml-nota">La pérdida es una multiplicación (volumen × porcentaje): al añadir ese producto, el modelo lineal puede captarla.</p>
-        <a class="btn" href="https://colab.research.google.com/drive/1PtwNiR5DZ37pqsN-1E_xEWEmrbj0soMp?usp=sharing#scrollTo=c013" target="_blank" rel="noopener">Ver modelo de regresión</a>
-      </article>
-    </div>
-    <h3 class="rv">Modelos de clasificación</h3>
-    <div class="ml-grid">
-      <article class="ml-card rv">
-        <h4>Tramo del oleoducto</h4>
-        <p>Identifica a cuál de los 8 tramos pertenece un registro.</p>
-        <dl><dt>Variables de entrada</dt><dd>Caudal, presión, temperatura, gravedad API y consumo energético.</dd>
-        <dt>Modelos comparados</dt><dd>Regresión logística, KNN, árbol de decisión y bosque aleatorio, entre otros.</dd></dl>
-        <p class="ml-nota">No se usa la distancia porque revelaría el tramo (fuga de datos).</p>
-        <a class="btn" href="https://colab.research.google.com/drive/1PtwNiR5DZ37pqsN-1E_xEWEmrbj0soMp?usp=sharing#scrollTo=c018" target="_blank" rel="noopener">Ver modelo de clasificación</a>
-      </article>
-      <article class="ml-card rv">
-        <h4>Estado de operación</h4>
-        <p>Clasifica un registro como Operativo o Intermitente.</p>
-        <dl><dt>Variables de entrada</dt><dd>Horas de interrupción, pérdida, caudal, presión, temperatura y consumo.</dd>
-        <dt>Modelos comparados</dt><dd>Regresión logística y árbol de decisión, entre otros.</dd></dl>
-        <p class="ml-nota">Solo cerca del 10 % es Intermitente, por eso se evalúan sensibilidad, precisión, F1 y AUC.</p>
-        <a class="btn" href="https://colab.research.google.com/drive/1PtwNiR5DZ37pqsN-1E_xEWEmrbj0soMp?usp=sharing#scrollTo=c024" target="_blank" rel="noopener">Ver modelo de clasificación</a>
-      </article>
-    </div>
-    <p class="ml-pie"></p>
-  </div>
-</section>
 
-<section class="view obra" id="construccion" hidden>
-  <div class="obra-in">
-    <div class="franja" aria-hidden="true"></div>
-    <h2 class="titulo">En construcción</h2>
-    <p>La sección «<span id="c-nombre"></span>» se publicará cuando avance el análisis.</p>
-    <a class="btn" href="#inicio">Volver al inicio</a>
-  </div>
-</section>
 
 <footer class="pie-pagina">
   <div class="pie-card">
